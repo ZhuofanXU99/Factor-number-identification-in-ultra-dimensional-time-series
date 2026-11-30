@@ -1,4 +1,0 @@
-function [key,meta,folder]=calibration_key(c,name)
-time=eastasia.times(name);ds=eastasia.design(time);[a,b]=eastasia.pairs(time,1,c.H);fs={'eastasia.design','eastasia.pairs','eastasia.build_gh','eastasia.null_draw','loger.edge_eigenvalues','loger.wishart_gram','loger.gamma_rand','loger.log_scores','loger.count_branch','loger.scan_spectra','loger.aggregate_branches'};hashes=struct();for j=1:numel(fs),hashes.(strrep(fs{j},'.','_'))=loger.file_sha256(which(fs{j}));end
-meta=struct('version',c.version,'name',name,'N',numel(time),'T',numel(a),'d',c.d,'H',c.H,'rbar',c.rbar,'pairTol',c.pairTol,'design_sha256',seasonal.digest(ds.D),'pair_sha256',seasonal.digest([a b]),'noise','exact iid Gaussian Bartlett Wishart projected onto actual design complement','Bcal',c.Bcal,'Bpilot',c.Bpilot,'Bcheck',c.Bcheck,'alpha',c.alpha,'seed',c.seed,'sources',hashes);key=seasonal.digest(jsonencode(meta));folder=fullfile(c.root,'cache',[name '_' key(1:12)]);
-end

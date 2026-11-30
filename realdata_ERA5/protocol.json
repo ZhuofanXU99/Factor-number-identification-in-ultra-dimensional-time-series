@@ -1,0 +1,14 @@
+{
+  "version": "era5-er3-v1",
+  "created_date": "2026-10-31",
+  "purpose": "Compare rankestimator ER3 with frozen East Asia seasonal Log-ER and v5 rank-17 reconstruction",
+  "seasons": ["DJF", "MAM", "JJA", "SON"],
+  "source_data": "../v4_realdata_ERA5/results/<season>/prepared.mat and verified residual_blocks",
+  "region": {"latitude": [15,55], "longitude": [70,140], "step_degrees": 0.25, "pressure_hpa": [100,125,150,175,200,225,250,300,350,400,450,500]},
+  "main": {"alpha": 0.05, "rbar": 16, "runLength": 3, "H": 24, "pairTol": 0.1, "terminal_aggregation": "max"},
+  "sensitivity": {"rbar": [8,16,32,64,128], "alpha": [0.05,0.005,0.001], "methods": ["loger","er3"], "loger_alpha": [0.05], "note": "Log-ER retains its actual-noise alpha=.05 calibration; no uncalibrated alternative-alpha Log-ER comparisons"},
+  "calibration": {"T": [2136,2160,2184], "m": 99999, "historical_prefix_m": 500, "seedbase": 1160000000, "batch_size": 1000, "quantile": "sorted eta[ceil(m*alpha)], no interpolation", "generator": "v6 erv6.goe_pool exact GOE beta=1 tridiagonal, top2 via existing MEX", "note": "GOE first upper-edge ratio calibration as in v6; not an ERA5 colored-noise calibration or global false-positive guarantee"},
+  "reconstruction": {"methods": ["cpca_ls","eof","hope"], "ranks": "main ER3-selected rank; frozen Log-ER and v5 r=17 comparators", "expanded_rank": "rank sensitivity only; do not silently replace main estimator", "score": "same-sample seasonal residual R2 and latitude-weighted R2/RMSE; not forecast or independent evidence of true rank", "HOPE": "preserve original full-column-rank mode restriction"},
+  "validation": ["recompute common segment-aware spectra and reproduce frozen Log-ER paths", "verify source and residual-block hashes", "independent Python replay of all MATLAB branch counts and stopping decisions", "quantile order and Monte Carlo interval checks", "verify cPCA least-squares residual and EOF energy identity", "visually inspect rendered PDF"],
+  "source_write_policy": "all new outputs within realdata_ERA5; prior experiment trees read-only"
+}

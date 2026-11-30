@@ -1,0 +1,13 @@
+{
+  "version": "er3-hancp-figure4-v1",
+  "date": "2026-11-01",
+  "target": "Replace Log-ER by ER3 in main.pdf Figure 4, preserving the original experiment and two-panel figure",
+  "reference_pdf": "../rankestimator/main.pdf, printed page 33, Figure 4; design on pages 30-32",
+  "design": {"dims": [80,160,240], "d": 3072000, "r": 3, "T": 320, "H": 24, "n": 344, "phi": [0.65,0.55,0.45], "a": [2.4,2.2,2.0], "sigma2": 1, "loadings": "modewise orthonormal", "factors": "stationary unit-variance Gaussian AR(1)", "weight": "sqrt(sqrt(2)*a)*(d/T)^(1/4)", "replications": 100, "seed_base": 720261009, "seed_rule": "seed_base + rep", "blockRows": 32768},
+  "selector": {"method": "ER3", "alpha": 0.05, "rbar": 8, "pairTol": 0.1, "runLength": 3, "terminal": "max", "note": "Retain Figure4 simulation settings; real-data full-search experiments are a different design. Audit that all ER3 branches confirm before cap."},
+  "calibration": {"source": "rankestimator exact GOE T=320 eta pool", "m": 99999, "quantile_index": 5000, "rule": "xi = eta_sorted[ceil(m*alpha)]", "historical_check_m": 500, "historical_check_index": 25, "choice": "Use refined GOE calibration; check historical pool selects identical ranks. No outcome-based alpha tuning."},
+  "fit": {"algorithms": ["cpca", "hope"], "h": 1, "tol": 1e-6, "maxIter": 200, "gramFloor": 0.1, "initialization": "Original shared rank-six cPCA, first R columns for rank R", "coefficients": "original Han product of mode duals; not joint least squares", "losses": ["angle", "signalHS"], "angle_mismatch": 1, "log": "natural log(max(loss,1e-12))", "retain": "all100 including finite nonconverged outputs"},
+  "execution": "Recompute all 24 lag spectra from each cached same-observation Gram; replay ER3; join the selected rank to the original actual fixed-rank fit on exactly the same seed/sample. Verify all copied fit records against original v2 jobs and Figure4 baseline. Fresh-refit audit of the first replicate selecting rank5.",
+  "figure": "Only True rank and ER3 max, blue/orange; cPCA/HOPE on x-axis; log angle error left, log signal HS error right; same linear empirical quartile and 1.5 IQR whisker rule",
+  "source_policy": "Copy immutable inputs and frozen dependencies here; do not modify original project trees"
+}

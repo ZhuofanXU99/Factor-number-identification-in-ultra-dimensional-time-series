@@ -1,6 +1,0 @@
-function out=synthetic_run(c)
-%SYNTHETIC_RUN Development-only stream pipeline with matched centering.
-rng(c.seed,'twister');dims=[6 7 5];n=96;r=2;A={normc(randn(dims(1),r)),normc(randn(dims(2),r)),normc(randn(dims(3),r))};z=zeros(r,n);for t=2:n,z(:,t)=.8*z(:,t-1)+randn(r,1);end
-X=reshape(cpfm.basis(A)*z,[dims n])+.25*randn([dims n])+280;cc=c;cc.dims=dims;cc.d=prod(dims);cc.blockRows=17;cc.H=4;cc.hCP=1;cc.hopeMaxIter=30;cc.hopeTol=1e-5;cc.preprocessing='centered_corrected_v1';[D,mu,pre]=era5exp.preprocess_window(X,cc);cal=struct('n',n,'d',D.d,'H',cc.H,'preprocessing',cc.preprocessing,'cCal',1);[rank,rd]=era5exp.call_loger(D,cc,cal);[cp,ci]=era5exp.call_cpca(D,2,cc);[ho,hi]=era5exp.call_hope(D,cp,cc);[coef,cinfo]=era5exp.extract_coefficients(D,ho.A);[fh,ar]=era5exp.forecast_ar(coef,6,[6 24],cc.ridge);out=struct('stage','synthetic','status','PASS','rank',rank,'rankDiag',rd,'cpcaDiag',ci,'hopeDiag',hi,'coefficientInfo',cinfo,'arDiag',ar,'preprocess',pre,'n',n,'dims',dims);save(fullfile(c.reportsRoot,'development_synthetic.mat'),'out','-v7.3');fid=fopen(fullfile(c.reportsRoot,'development_synthetic.txt'),'w');fprintf(fid,'PASS synthetic stream run; n=%d dims=%s raw_rank=%d\n',n,mat2str(dims),rank.r_s);fclose(fid);
-end
-function A=normc(A),A=bsxfun(@rdivide,A,sqrt(sum(A.^2,1)));end

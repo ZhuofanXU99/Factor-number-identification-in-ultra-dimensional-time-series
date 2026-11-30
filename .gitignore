@@ -78,18 +78,17 @@ output/
 # JSON output is excluded by default; only reviewed configuration/provenance
 # files are permitted below. Do not whitelist generated numerical results.
 *.json
-!v4_realdata_ERA5/EXPERIMENT_CONFIG.json
-!v6_combineHanCPandRankestimator/protocol.json
-!v6_realdata_ERA5/protocol.json
-!v6_realdata_ERA5/protocol_supplement.json
-!v6_realdata_ERA5/backtest/protocol.json
-!v6_realdata_ERA5/complete_data_review/protocol.json
-!v6_realdata_ERA5/complete_data_review/train_test_protocol.json
-!v6_realdata_ERA5/full_spring_backtest/protocol.json
-!v6_realdata_ERA5/loger_full_search/protocol.json
-!v6_realdata_ERA5/loger_ratio_alpha/protocol.json
-!v6_realdata_ERA5/window_sensitivity/protocol.json
-!docs/source_manifest.json
+!combineHanCPandRankestimator/protocol.json
+!realdata_ERA5/protocol.json
+!realdata_ERA5/protocol_supplement.json
+!realdata_ERA5/backtest/protocol.json
+!realdata_ERA5/complete_data_review/protocol.json
+!realdata_ERA5/complete_data_review/train_test_protocol.json
+!realdata_ERA5/full_spring_backtest/protocol.json
+!realdata_ERA5/loger_full_search/protocol.json
+!realdata_ERA5/loger_ratio_alpha/protocol.json
+!realdata_ERA5/window_sensitivity/protocol.json
+!/source_manifest.json
 
 # Compiled programs and local environments.
 *.mex*
