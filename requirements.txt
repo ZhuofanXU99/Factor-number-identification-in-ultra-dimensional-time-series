@@ -1,0 +1,12 @@
+# Direct Python dependencies used by analysis, plotting, and report scripts.
+# This is an installation list, not an exact historical environment lockfile.
+numpy
+scipy
+pandas
+matplotlib
+h5py
+netCDF4
+Pillow
+reportlab
+fonttools
+requests

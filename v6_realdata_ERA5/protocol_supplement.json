@@ -1,0 +1,7 @@
+{
+  "date": "2026-10-31",
+  "trigger": "Exploratory replay of the prespecified first 500 GOE draws found no terminal ER3 plateau within rbar=16, while prespecified rbar=64 and 128 gave identical terminal branch counts in all four seasons.",
+  "addition": "Also reconstruct using the refined m=99999, alpha=.05 ER3 rank at the already-prespecified rbar=128, clearly labelled expanded-search supplementary analysis.",
+  "unchanged": "Main comparison retains rbar=16; thresholds, seeds, m, alpha, all sensitivity settings and original files remain unchanged.",
+  "interpretation": "Supplementary reconstruction evaluates the practical effect of removing the cap; its same-sample R2 is not independent validation or proof of true rank. No selection by reconstruction scores."
+}

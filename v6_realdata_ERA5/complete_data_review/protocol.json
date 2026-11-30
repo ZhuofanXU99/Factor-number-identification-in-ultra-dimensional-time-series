@@ -1,0 +1,198 @@
+{
+  "seasons": [
+    {
+      "season": "MAM",
+      "start": "2025-03-01",
+      "train_end": "2025-05-03",
+      "val_end": "2025-05-17",
+      "test_end": "2025-05-31",
+      "train_n": 1536,
+      "final_n": 1872,
+      "total_n": 2208
+    },
+    {
+      "season": "JJA",
+      "start": "2025-06-01",
+      "train_end": "2025-08-03",
+      "val_end": "2025-08-17",
+      "test_end": "2025-08-31",
+      "train_n": 1536,
+      "final_n": 1872,
+      "total_n": 2208
+    },
+    {
+      "season": "SON",
+      "start": "2025-09-01",
+      "train_end": "2025-11-02",
+      "val_end": "2025-11-16",
+      "test_end": "2025-11-30",
+      "train_n": 1512,
+      "final_n": 1848,
+      "total_n": 2184
+    },
+    {
+      "season": "DJF",
+      "start": "2025-12-01",
+      "train_end": "2026-01-31",
+      "val_end": "2026-02-14",
+      "test_end": "2026-02-28",
+      "train_n": 1488,
+      "final_n": 1824,
+      "total_n": 2160
+    }
+  ],
+  "data": {
+    "source": "../../v4_realdata_ERA5/data/processed",
+    "variable": "temperature",
+    "frequency_hours": 1,
+    "latitude": [
+      15,
+      55,
+      0.25
+    ],
+    "longitude": [
+      70,
+      140,
+      0.25
+    ],
+    "pressure_hpa": [
+      100,
+      125,
+      150,
+      175,
+      200,
+      225,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500
+    ],
+    "expver": 1,
+    "spring_coverage": "2025-03-01 to 2025-05-31"
+  },
+  "algorithms": [
+    "cpca_ls",
+    "eof"
+  ],
+  "er3": {
+    "alpha": 0.05,
+    "H": 24,
+    "pairTol": 0.1,
+    "runLength": 3,
+    "search": "all available positive eigenvalues; common cap=min positive count minus 4; assert confirmed before cap",
+    "terminal_aggregation": "max"
+  },
+  "forecast": {
+    "horizons": [
+      24
+    ],
+    "origin_step_hours": 6,
+    "origin_rule": "00/06/12/18 UTC, origin >= evaluation start, all targets <= evaluation end; same origins for both horizons",
+    "family": "independent standardized ridge AR per factor, recursive",
+    "ar_orders": [
+      1,
+      24
+    ],
+    "ridge": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "ridge_objective": "mean squared one-step loss + lambda * squared slopes; unpenalized intercept",
+    "hyperparameter_selection": "24h validation weighted MSE only",
+    "unstable_policy": "exclude any candidate with AR spectral radius >=1 or nonfinite validation forecast; log all exclusions; if none stable fail explicitly",
+    "refit": "after selection refit background/rank/bases and AR on training+validation once; same selected p/lambda; unstable final fit is recorded, not silently replaced",
+    "test_update": "fixed model parameters, update observed factor history at each origin; no future targets used",
+    "baselines": [
+      "persistence",
+      "seasonal24",
+      "background"
+    ],
+    "seasonal24": "X[t+h-24], only h<=24",
+    "window_selection": "minimum 24h validation RMSE per season/algorithm; ties prefer longer training; test-best windows separately labelled diagnostic"
+  },
+  "scoring": {
+    "main": [
+      "weighted_RMSE_K",
+      "weighted_MAE_K",
+      "skill_vs_persistence",
+      "skill_vs_background"
+    ],
+    "secondary": [
+      "anomaly_R2",
+      "per_pressure_RMSE",
+      "spatial_RMSE",
+      "daily_paired_loss"
+    ],
+    "inference": "paired circular moving-block bootstrap of origin-level area-weighted losses, block 12 origins=72h, B=2000, seed=20261102; descriptive conditional intervals only",
+    "rank_comparison": "ER3 minus each fixed-rank model, same algorithm and origins; no test-based selection"
+  },
+  "version": "complete-data-master-20261103",
+  "created_utc": "2026-11-03T04:05:55.745806+00:00",
+  "scope": "ERA5 East Asia real-data experiments; HCP and other datasets are unaffected",
+  "selectors": [
+    "ER3",
+    "r8",
+    "r16",
+    "r24"
+  ],
+  "fixed_ranks": [
+    8,
+    16,
+    24
+  ],
+  "descriptive_ranks": [
+    8,
+    16,
+    17,
+    24
+  ],
+  "er3_alpha": [
+    0.05,
+    0.005,
+    0.001
+  ],
+  "loger_alpha": [
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "descriptive_period": "2025-03-01 through 2026-02-28",
+  "forecast_role": "24h primary; 6h auxiliary only; full seasonal pretest windows; validation14 days; previously seen test dates",
+  "stability": {
+    "days": 28,
+    "rank": 17,
+    "directions": [
+      "early_to_late",
+      "late_to_early"
+    ],
+    "note": "representation only; reverse direction is not a causal forecast"
+  },
+  "holdout": {
+    "months": [
+      "2026-03",
+      "2026-04"
+    ],
+    "training": "MAM2025 full-season dictionary/background",
+    "rank": [
+      "ER3",
+      17
+    ],
+    "note": "representation only; months previously inspected by historical work"
+  },
+  "daily_diagnostic": {
+    "split": "first6 origin days vs last7, all13 days retained",
+    "decomposition": "representation residual + factor forecast mismatch + weighted cross term",
+    "note": "posthoc descriptive; no new model tuning"
+  },
+  "update_policy": "Recompute all four full-season models and fixed-rank 24h scores. Reuse verified complete-data window sweep; update rank17 temporal representation and March/April2026 transfer. Keep historical reports as provenance.",
+  "limitations": [
+    "Exploratory retrospective tests, not untouched confirmation",
+    "GOE thresholds do not calibrate global false-positive rate for ERA5 colored noise",
+    "No guarantee of all-season persistence gains",
+    "Descriptive full-season models never used for within-season forecast scores"
+  ]
+}

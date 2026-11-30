@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-11-03T05:37:06.886417+00:00",
+  "purpose": "User-requested training/test RMSE and temperature field atlas; no new model fitting or tuning",
+  "source_models": "results/{season}/final/model.mat; saved ER3 factor scores and AR parameters",
+  "window_selection": "Existing validation-selected full seasonal pretest windows: MAM/JJA78d,SON77d,DJF76d",
+  "training_reconstruction": "All training hours; final fitted background and dictionary; coefficients from observations",
+  "test_representation": "All336test hours; frozen final training background and dictionary; coefficients from test observations (diagnostic only)",
+  "training_24h": "Origins every6h from training index24 through n-25; actual observed history at each origin; full training fitted parameters; explicitly in-sample, not a causal backtest",
+  "test_24h": "Original52origins; saved frozen-model causal predictions; original scores must reproduce",
+  "weights": "cos(latitude), normalized over161x281x12; equal origins; mean squared errors before square root",
+  "snapshot_rule": "Training middle day12UTC; test origin days1/7/13 at12UTC, +24h targets;200/500hPa; no performance selection",
+  "snapshot_scale": "Temperature and signed-error scales separate; common per season/pressure over all three test dates and methods",
+  "maps": "Local temporal RMSE, training reconstruction and test24h, all hours/origins respectively; shared scale across methods/splits and200/500hPa",
+  "aggregation": "Section21=sqrt(mean(daily_RMSE^2)) for13equal4-origin days; Section28daily skill does not average to global skill",
+  "percentage_addendum": {
+    "role": "Supplementary visual presentation of same16fixed training/test snapshots; no fitting or model selection",
+    "ratio": "100 * estimate_K / observed_K",
+    "signed_error": "100 * (estimate_K - observed_K) / observed_K",
+    "denominator": "Original positive Kelvin temperature; never Celsius or background-subtracted anomaly",
+    "colors": "RdBu_r: positive error red, negative error blue, zero white; ratios centered100%",
+    "shared_scales": "One symmetric deviation scale per season/pressure, shared by training plus all3test dates and all methods; no clipping",
+    "scope": "200/500hPa snapshot maps; all12level and per-displayed-level summaryCSV;44model/snapshot pairs",
+    "interpretation": "Absolute-temperature ratio, not variance explained or prediction accuracy",
+    "report_order": "A percentage page immediately follows each season training32b and test32c Kelvin page"
+  }
+}

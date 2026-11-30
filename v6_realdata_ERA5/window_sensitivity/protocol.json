@@ -1,0 +1,455 @@
+{
+  "version": "era5-window-sensitivity-v1",
+  "created_date": "2026-11-02",
+  "seasons": [
+    {
+      "season": "MAM",
+      "start": "2025-04-01",
+      "train_end": "2025-05-10",
+      "val_end": "2025-05-17",
+      "test_end": "2025-05-31",
+      "train_n": 960,
+      "final_n": 1128,
+      "total_n": 1464
+    },
+    {
+      "season": "JJA",
+      "start": "2025-06-01",
+      "train_end": "2025-08-03",
+      "val_end": "2025-08-17",
+      "test_end": "2025-08-31",
+      "train_n": 1536,
+      "final_n": 1872,
+      "total_n": 2208
+    },
+    {
+      "season": "SON",
+      "start": "2025-09-01",
+      "train_end": "2025-11-02",
+      "val_end": "2025-11-16",
+      "test_end": "2025-11-30",
+      "train_n": 1512,
+      "final_n": 1848,
+      "total_n": 2184
+    },
+    {
+      "season": "DJF",
+      "start": "2025-12-01",
+      "train_end": "2026-01-31",
+      "val_end": "2026-02-14",
+      "test_end": "2026-02-28",
+      "train_n": 1488,
+      "final_n": 1824,
+      "total_n": 2160
+    }
+  ],
+  "purpose": "Exploratory 24h window sensitivity after earlier test results were examined; all attempts reported",
+  "data": {
+    "source": "../../v4_realdata_ERA5/data/processed",
+    "variable": "temperature",
+    "frequency_hours": 1,
+    "latitude": [
+      15,
+      55,
+      0.25
+    ],
+    "longitude": [
+      70,
+      140,
+      0.25
+    ],
+    "pressure_hpa": [
+      100,
+      125,
+      150,
+      175,
+      200,
+      225,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500
+    ],
+    "expver": 1
+  },
+  "selectors": [
+    "ER3"
+  ],
+  "fixed_ranks": [],
+  "algorithms": [
+    "cpca_ls",
+    "eof"
+  ],
+  "er3": {
+    "alpha": 0.05,
+    "H": 24,
+    "pairTol": 0.1,
+    "runLength": 3,
+    "search": "all available positive eigenvalues; common cap=min positive count minus 4; assert confirmed before cap",
+    "terminal_aggregation": "max"
+  },
+  "calibration": {
+    "m": 99999,
+    "batch_size": 1000,
+    "seedbase": 1260000000,
+    "quantile": "sorted eta[ceil(m*alpha)], no interpolation",
+    "generator": "erv6.goe_pool exact beta=1 tridiagonal GOE"
+  },
+  "preprocessing": {
+    "background": [
+      "intercept",
+      "actual_time_linear",
+      "cos24",
+      "sin24",
+      "cos12",
+      "sin12"
+    ],
+    "fit": "training only; training reference reused for extrapolation",
+    "spatial_weighting": "unweighted fitting; cosine latitude/equal pressure scoring"
+  },
+  "forecast": {
+    "horizons": [
+      24
+    ],
+    "origin_step_hours": 6,
+    "origin_rule": "same original 52 test origins and targets; same validation origins",
+    "family": "independent standardized ridge AR per factor, recursive",
+    "ar_orders": [
+      1,
+      24
+    ],
+    "ridge": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "ridge_objective": "mean squared one-step loss + lambda * squared slopes; unpenalized intercept",
+    "hyperparameter_selection": "minimize 24h validation weighted MSE; same AR grid, stable-candidate rule and tie-break as original",
+    "unstable_policy": "exclude any candidate with AR spectral radius >=1 or nonfinite validation forecast; log all exclusions; if none stable fail explicitly",
+    "refit": "after selection refit background/rank/bases and AR on training+validation once; same selected p/lambda; unstable final fit is recorded, not silently replaced",
+    "test_update": "fixed model parameters, update observed factor history at each origin; no future targets used",
+    "baselines": [
+      "persistence",
+      "seasonal24",
+      "background"
+    ],
+    "seasonal24": "X[t+h-24], only h<=24",
+    "window_selection": "choose per-season/per-algorithm window by validation RMSE only; report test-minimum window separately as descriptive optimistic diagnostic"
+  },
+  "representation": {
+    "role": "held-out representation, not forecasting",
+    "score": "all hourly test targets using frozen final dictionary; joint unweighted LS"
+  },
+  "scoring": {
+    "main": [
+      "weighted_RMSE_K",
+      "weighted_MAE_K",
+      "skill_vs_persistence",
+      "skill_vs_background"
+    ],
+    "secondary": [
+      "anomaly_R2",
+      "per_pressure_RMSE",
+      "spatial_RMSE",
+      "daily_paired_loss"
+    ],
+    "inference": "paired circular moving-block bootstrap of origin-level area-weighted losses, block 12 origins=72h, B=2000, seed=20261102; descriptive conditional intervals only",
+    "rank_comparison": "ER3 minus each fixed-rank model, same algorithm and origins; no test-based selection"
+  },
+  "limitations": [
+    "Previously examined historical seasons; retrospective assessment, not untouched confirmatory test",
+    "MAM shorter continuous April-May window; no March 2026 data in May 2025 training",
+    "ERA5 retrospective temporal prediction; not a real-time operational weather forecast",
+    "GOE reference calibration does not establish nominal global false-positive rate under ERA5 dependence",
+    "Post-hoc window exploration prompted by negative test results; no confirmatory interpretation",
+    "No guarantee of beating persistence in all seasons; retain every window score"
+  ],
+  "cases": [
+    {
+      "season": "MAM",
+      "start": "2025-04-29",
+      "train_end": "2025-05-10",
+      "val_end": "2025-05-17",
+      "test_end": "2025-05-31",
+      "train_n": 288,
+      "final_n": 456,
+      "total_n": 792,
+      "case_id": "MAM_short28",
+      "window": "short28",
+      "start_shift_days": 28,
+      "final_days": 19,
+      "train_days": 12,
+      "test_start": "2025-05-18",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "MAM",
+      "start": "2025-04-15",
+      "train_end": "2025-05-10",
+      "val_end": "2025-05-17",
+      "test_end": "2025-05-31",
+      "train_n": 624,
+      "final_n": 792,
+      "total_n": 1128,
+      "case_id": "MAM_short14",
+      "window": "short14",
+      "start_shift_days": 14,
+      "final_days": 33,
+      "train_days": 26,
+      "test_start": "2025-05-18",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "MAM",
+      "start": "2025-04-01",
+      "train_end": "2025-05-10",
+      "val_end": "2025-05-17",
+      "test_end": "2025-05-31",
+      "train_n": 960,
+      "final_n": 1128,
+      "total_n": 1464,
+      "case_id": "MAM_original",
+      "window": "original",
+      "start_shift_days": 0,
+      "final_days": 47,
+      "train_days": 40,
+      "test_start": "2025-05-18",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "MAM",
+      "start": "2025-03-18",
+      "train_end": "2025-05-10",
+      "val_end": "2025-05-17",
+      "test_end": "2025-05-31",
+      "train_n": 1296,
+      "final_n": 1464,
+      "total_n": 1800,
+      "case_id": "MAM_long14",
+      "window": "long14",
+      "start_shift_days": -14,
+      "final_days": 61,
+      "train_days": 54,
+      "test_start": "2025-05-18",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "JJA",
+      "start": "2025-06-29",
+      "train_end": "2025-08-03",
+      "val_end": "2025-08-17",
+      "test_end": "2025-08-31",
+      "train_n": 864,
+      "final_n": 1200,
+      "total_n": 1536,
+      "case_id": "JJA_short28",
+      "window": "short28",
+      "start_shift_days": 28,
+      "final_days": 50,
+      "train_days": 36,
+      "test_start": "2025-08-18",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "JJA",
+      "start": "2025-06-15",
+      "train_end": "2025-08-03",
+      "val_end": "2025-08-17",
+      "test_end": "2025-08-31",
+      "train_n": 1200,
+      "final_n": 1536,
+      "total_n": 1872,
+      "case_id": "JJA_short14",
+      "window": "short14",
+      "start_shift_days": 14,
+      "final_days": 64,
+      "train_days": 50,
+      "test_start": "2025-08-18",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "JJA",
+      "start": "2025-06-01",
+      "train_end": "2025-08-03",
+      "val_end": "2025-08-17",
+      "test_end": "2025-08-31",
+      "train_n": 1536,
+      "final_n": 1872,
+      "total_n": 2208,
+      "case_id": "JJA_original",
+      "window": "original",
+      "start_shift_days": 0,
+      "final_days": 78,
+      "train_days": 64,
+      "test_start": "2025-08-18",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "JJA",
+      "start": "2025-05-18",
+      "train_end": "2025-08-03",
+      "val_end": "2025-08-17",
+      "test_end": "2025-08-31",
+      "train_n": 1872,
+      "final_n": 2208,
+      "total_n": 2544,
+      "case_id": "JJA_long14",
+      "window": "long14",
+      "start_shift_days": -14,
+      "final_days": 92,
+      "train_days": 78,
+      "test_start": "2025-08-18",
+      "crosses_season_boundary": true
+    },
+    {
+      "season": "SON",
+      "start": "2025-09-29",
+      "train_end": "2025-11-02",
+      "val_end": "2025-11-16",
+      "test_end": "2025-11-30",
+      "train_n": 840,
+      "final_n": 1176,
+      "total_n": 1512,
+      "case_id": "SON_short28",
+      "window": "short28",
+      "start_shift_days": 28,
+      "final_days": 49,
+      "train_days": 35,
+      "test_start": "2025-11-17",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "SON",
+      "start": "2025-09-15",
+      "train_end": "2025-11-02",
+      "val_end": "2025-11-16",
+      "test_end": "2025-11-30",
+      "train_n": 1176,
+      "final_n": 1512,
+      "total_n": 1848,
+      "case_id": "SON_short14",
+      "window": "short14",
+      "start_shift_days": 14,
+      "final_days": 63,
+      "train_days": 49,
+      "test_start": "2025-11-17",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "SON",
+      "start": "2025-09-01",
+      "train_end": "2025-11-02",
+      "val_end": "2025-11-16",
+      "test_end": "2025-11-30",
+      "train_n": 1512,
+      "final_n": 1848,
+      "total_n": 2184,
+      "case_id": "SON_original",
+      "window": "original",
+      "start_shift_days": 0,
+      "final_days": 77,
+      "train_days": 63,
+      "test_start": "2025-11-17",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "SON",
+      "start": "2025-08-18",
+      "train_end": "2025-11-02",
+      "val_end": "2025-11-16",
+      "test_end": "2025-11-30",
+      "train_n": 1848,
+      "final_n": 2184,
+      "total_n": 2520,
+      "case_id": "SON_long14",
+      "window": "long14",
+      "start_shift_days": -14,
+      "final_days": 91,
+      "train_days": 77,
+      "test_start": "2025-11-17",
+      "crosses_season_boundary": true
+    },
+    {
+      "season": "DJF",
+      "start": "2025-12-29",
+      "train_end": "2026-01-31",
+      "val_end": "2026-02-14",
+      "test_end": "2026-02-28",
+      "train_n": 816,
+      "final_n": 1152,
+      "total_n": 1488,
+      "case_id": "DJF_short28",
+      "window": "short28",
+      "start_shift_days": 28,
+      "final_days": 48,
+      "train_days": 34,
+      "test_start": "2026-02-15",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "DJF",
+      "start": "2025-12-15",
+      "train_end": "2026-01-31",
+      "val_end": "2026-02-14",
+      "test_end": "2026-02-28",
+      "train_n": 1152,
+      "final_n": 1488,
+      "total_n": 1824,
+      "case_id": "DJF_short14",
+      "window": "short14",
+      "start_shift_days": 14,
+      "final_days": 62,
+      "train_days": 48,
+      "test_start": "2026-02-15",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "DJF",
+      "start": "2025-12-01",
+      "train_end": "2026-01-31",
+      "val_end": "2026-02-14",
+      "test_end": "2026-02-28",
+      "train_n": 1488,
+      "final_n": 1824,
+      "total_n": 2160,
+      "case_id": "DJF_original",
+      "window": "original",
+      "start_shift_days": 0,
+      "final_days": 76,
+      "train_days": 62,
+      "test_start": "2026-02-15",
+      "crosses_season_boundary": false
+    },
+    {
+      "season": "DJF",
+      "start": "2025-11-17",
+      "train_end": "2026-01-31",
+      "val_end": "2026-02-14",
+      "test_end": "2026-02-28",
+      "train_n": 1824,
+      "final_n": 2160,
+      "total_n": 2496,
+      "case_id": "DJF_long14",
+      "window": "long14",
+      "start_shift_days": -14,
+      "final_days": 90,
+      "train_days": 76,
+      "test_start": "2026-02-15",
+      "crosses_season_boundary": true
+    }
+  ],
+  "window_grid": {
+    "start_shift_days": [
+      28,
+      14,
+      0,
+      -14
+    ],
+    "validation_and_test_dates": "unchanged",
+    "training": "start moved only; all other spatial estimation settings identical",
+    "longer_window": "14 days earlier; MAM adds March18-31 from matching CDS data, others include previous seasonal boundary"
+  },
+  "stopping_rule": "exactly four windows per season; no adaptive expansion based on test scores"
+}

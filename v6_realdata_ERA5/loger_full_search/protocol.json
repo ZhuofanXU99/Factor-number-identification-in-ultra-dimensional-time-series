@@ -1,0 +1,10 @@
+{
+  "purpose": "User-requested removal of the arbitrary Log-ER search cap on the four East Asia seasons",
+  "seasons": ["DJF", "MAM", "JJA", "SON"],
+  "fixed": {"data": "same frozen seasonal residual Gram", "background": "same six-column background", "H": 24, "pairTol": 0.1, "alpha": 0.05, "calibration": "same actual-noise calibrated Log-ER cT", "aggregation": "first paired lag, otherwise lag24 max"},
+  "search": "All T eigenvalues on both signed edges, candidates j=1,...,T-1; no hand-picked low rank cap",
+  "natural_boundary": "An adjacent-ratio selector can only evaluate T-1 ratios from a T by T matrix. Log-ER assigns L=0 when edge magnitude <=2, so including the remaining signed tail adds ratios exactly 1. Check equivalence to searching the informative L>0 edge plus its first zero.",
+  "caps_for_diagnostics": [16,32,64,128,256,512,1024],
+  "outputs": "Full spectra, all per-lag paths, winning-ratio diagnostics, independent Python replay, Chinese MD/PDF follow-up report",
+  "original_outputs": "Preserve prior reports and data; label earlier cap128 stability as bounded-search stability only."
+}

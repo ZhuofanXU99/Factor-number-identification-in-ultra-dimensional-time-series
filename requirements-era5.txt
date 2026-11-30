@@ -1,0 +1,3 @@
+# Additional dependencies for downloading and converting ERA5 fields.
+cdsapi
+eccodes
