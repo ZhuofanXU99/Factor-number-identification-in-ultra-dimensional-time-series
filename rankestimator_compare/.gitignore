@@ -1,0 +1,4 @@
+/vendor/
+/.runtime/
+.Rhistory
+.Rproj.user/

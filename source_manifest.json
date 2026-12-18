@@ -1944,6 +1944,378 @@
     "directory_references_updated": false
   },
   {
+    "path": "rankestimator_compare/R/backend.sh",
+    "sha256": "61758128dc8e9a9267148f667b5f266f5a9280f30bfeb3403f489fc449018d4b",
+    "bytes": 345,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/scripts/Rscript.sh",
+    "original_sha256": "b6cbe4b1cbcfd72884576e62d68e944943169616dd7756fd1140a475db46cbea",
+    "directory_references_updated": true,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/R/cached_operators_fast.R",
+    "sha256": "77b29a27bfa7f007b5e97f8f008acc50dc284d3075373a79bfde8c57469439e4",
+    "bytes": 2884,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/R/cached_operators_fast.R",
+    "original_sha256": "0fe87e9161418aa5718d8b1c1e5766700d1bf9c1197721bc119741fe53aabad8",
+    "directory_references_updated": false,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/R/chang_estimate.R",
+    "sha256": "3c0c22833a24a67968aa11b9d07dae844c6b86bfcacc75bfe6be48072b43b25f",
+    "bytes": 2602,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/R/chang_estimate.R",
+    "original_sha256": "3c0c22833a24a67968aa11b9d07dae844c6b86bfcacc75bfe6be48072b43b25f",
+    "directory_references_updated": false
+  },
+  {
+    "path": "rankestimator_compare/R/enable_lags10.R",
+    "sha256": "76e8d4f8f92e3d3b77e8fb911abb4c3a9ad67ac0a3c41128809621c2b449e602",
+    "bytes": 834,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/enable_lags10.R",
+    "original_sha256": "52c589742cd425b51b76b6b1d76be52c6f067ffa5d777be9f3932736cbdf84a9",
+    "directory_references_updated": false,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/R/enable_mode50.R",
+    "sha256": "08f758ab957a4b6f64b6b4eb403b9c6ba0df88db6c61d8afd06b309f80cfe3d4",
+    "bytes": 1409,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/enable_mode50.R",
+    "original_sha256": "1c7b6cdc2e6a15d55139b01dfad9542ef5f5b09e96ee558cfa2ccf4c31490025",
+    "directory_references_updated": false,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/R/equiv_rank.R",
+    "sha256": "34c5c287f396cd9b694c5884ecb7652817edf05c65b3e23dec2265982c36e050",
+    "bytes": 2321,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/equiv_rank.R",
+    "original_sha256": "ec5b2743a6417ab5a02672fd5137ea1ef7fafaffcac962a8b67e4f71422d2153",
+    "directory_references_updated": false,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/R/fast_direct.R",
+    "sha256": "1e222a70bed540dee380185c39397eae474a259a58a53a32a4c1cc3ff4478714",
+    "bytes": 774,
+    "kind": "source",
+    "original_path": null,
+    "original_sha256": null,
+    "directory_references_updated": false,
+    "provenance": "new"
+  },
+  {
+    "path": "rankestimator_compare/R/load_chang.R",
+    "sha256": "c33bf2090850d98a49f9ce23bff5675ac0fc6d0c71aad1dd0fb37339a266f0dc",
+    "bytes": 1435,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/R/load_chang.R",
+    "original_sha256": "b0eed3de99f687def84a2a5f3c2bfd1fc605ba5e1e1f50279078bd5c806e5a91",
+    "directory_references_updated": false,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/R/mode50_eig.cpp",
+    "sha256": "b9dd7848cadeb6788916bef198d64717accc0722bbffc91fc1d53063c75d738a",
+    "bytes": 2924,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/mode50_eig.cpp",
+    "original_sha256": "a4f355a2be309068afdfc0ad7fcdbf3b18114e2ca6cfbfff191ba3e58b11c121",
+    "directory_references_updated": false,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/R/ordered_covariance.cpp",
+    "sha256": "22d3a56c043e65b88d06070545daa7e33587d36b6512e5b362eb1263de52b5ba",
+    "bytes": 715,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/R/ordered_covariance.cpp",
+    "original_sha256": "22d3a56c043e65b88d06070545daa7e33587d36b6512e5b362eb1263de52b5ba",
+    "directory_references_updated": false
+  },
+  {
+    "path": "rankestimator_compare/R/ordered_lags10.cpp",
+    "sha256": "89d9ffff6b5592f531f6ebd4ff8df05f7a0f40f29ca67b99217003442664b71d",
+    "bytes": 1570,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/ordered_lags10.cpp",
+    "original_sha256": "3378eb327036a04f6fb63c88d058091d429b3a4b032add4f4e530bcb9ea35f31",
+    "directory_references_updated": false,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/R/parallel_candidates.R",
+    "sha256": "fd1542cf93d4cc7acb95ad474a6b7edc56e4eca005757283231573990fb00558",
+    "bytes": 3114,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/capacity_rp3.R",
+    "original_sha256": "d4ee8a97b2b6bc8e0e2219790ad9d87d4e9cf5dd6af58eee3342938495af1cec",
+    "directory_references_updated": false,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/R/proxy_chang.R",
+    "sha256": "de2546d06c4c1f7d144f05fc3beb594a061da37c19fa3d556e80d05cec67f0c1",
+    "bytes": 4291,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/proxy_chang.R",
+    "original_sha256": "e6049e4a5f1002095beff79e58f8ae18483b6475cf7de4861f0ef22bc594eb48",
+    "directory_references_updated": true,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/R/rp_fixed_loading.R",
+    "sha256": "6f1127fd53a660931d57a57a90700861cd422f0a157d2ca7bd691a168e576591",
+    "bytes": 2264,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/rp_fixed_loading.R",
+    "original_sha256": "6f1127fd53a660931d57a57a90700861cd422f0a157d2ca7bd691a168e576591",
+    "directory_references_updated": false
+  },
+  {
+    "path": "rankestimator_compare/R/run_fit.R",
+    "sha256": "d187db5f4249938c834f107245483493b734732f8d5610300212c154325feeac",
+    "bytes": 3095,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_table1_100/code/table1_replay.R",
+    "original_sha256": "d9ea616a264ede96cd013d5bbbc75e71961541f9c59232062a442d925e192455",
+    "directory_references_updated": true,
+    "additional_sources": [
+      {
+        "path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/call_optimized.R",
+        "sha256": "a8d029e6c131e7e41173d2fe3c6621dfdc421fb8f43cd4fb200a751f63e470f5"
+      },
+      {
+        "path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/proxy_chang.R",
+        "sha256": "e6049e4a5f1002095beff79e58f8ae18483b6475cf7de4861f0ef22bc594eb48"
+      }
+    ],
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/calibrate_comparison.m",
+    "sha256": "18ddc7c38ea8c309dabb63ef82d59f864b696ebeff72a067a02ec4a3d43fe0cf",
+    "bytes": 1523,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_table1_100/code/table1_calibrate.m",
+    "original_sha256": "3533dfca085390454fa98eecaf7bb4b79f15150b1eaea6e6fcfe5f1b972542d6",
+    "directory_references_updated": true,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/check_comparison.m",
+    "sha256": "b0a95b5ac0ff09b2bc3f01aad20cc9e6e656f06633eca847d4a6faf0ff0b99fc",
+    "bytes": 1384,
+    "kind": "source",
+    "original_path": null,
+    "original_sha256": null,
+    "directory_references_updated": false,
+    "provenance": "new"
+  },
+  {
+    "path": "rankestimator_compare/comparison_design.m",
+    "sha256": "8dd3d3cfefe8e7e36447545a3c14629ef8d28ab421e2f0edf1c36f59495fd84c",
+    "bytes": 1040,
+    "kind": "source",
+    "original_path": null,
+    "original_sha256": null,
+    "directory_references_updated": false,
+    "provenance": "new"
+  },
+  {
+    "path": "rankestimator_compare/fetch_sources.py",
+    "sha256": "43affaf6f15d515d983802fe524898583e385de842eb5061b15ee144ce84c1e0",
+    "bytes": 1599,
+    "kind": "source",
+    "original_path": null,
+    "original_sha256": null,
+    "directory_references_updated": false,
+    "provenance": "new"
+  },
+  {
+    "path": "rankestimator_compare/private/call_backend.m",
+    "sha256": "cdf0ba54c0ab46cf3748215aba1c99ab7e83d23c54e332f71296118cde36da97",
+    "bytes": 692,
+    "kind": "source",
+    "original_path": null,
+    "original_sha256": null,
+    "directory_references_updated": false,
+    "provenance": "new"
+  },
+  {
+    "path": "rankestimator_compare/private/design_t3.m",
+    "sha256": "5d50c3bfbf850402eb4f8498c593b4a78b5fd474fbbb6c653999f3c1d101721f",
+    "bytes": 1476,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/g56_t3_20261214_N1YR/code/design_t3.m",
+    "original_sha256": "3032d4c0e72959df517a8534865af7ff734722e80890db299523fcde46a4abe6",
+    "directory_references_updated": false,
+    "additional_sources": [
+      {
+        "path": "v6_rankestimator_compare/experiments/g56_rho075_20261214_6mKa/code/design_t3.m",
+        "sha256": "95056bca6df6c31bc859e2ec5c28385532964547e44381c1aeb20b627add0b35"
+      }
+    ],
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/private/onepair.m",
+    "sha256": "8f5cf47900e027faf56f98fdb9d3a1ac751d5b0cf21a1d61333c2e1cdb597d54",
+    "bytes": 3226,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/g56_t3_20261214_N1YR/code/onepair.m",
+    "original_sha256": "45f5bbda7f8591640ff92839abdd4c87d107d80a7b76916de2c92ad1524091aa",
+    "directory_references_updated": true,
+    "additional_sources": [
+      {
+        "path": "v6_rankestimator_compare/experiments/g56_rho075_20261214_6mKa/code/onepair.m",
+        "sha256": "880caa62cb45d95ef408c7df5bfb6177267de55107471c0649f82e234a83137a"
+      }
+    ],
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/private/paired_draw.m",
+    "sha256": "f18172b509b86f0af3705b54ba1074ec2b8692af6a43e8093de984f1074094d6",
+    "bytes": 3340,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/paired_pilot.m",
+    "original_sha256": "eee1a95b162a975c213ce11457c65bebae3683799954389e8ce5c74f12386b28",
+    "directory_references_updated": true,
+    "additional_sources": [
+      {
+        "path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/study_er.m",
+        "sha256": "ad7123c16f86ca1b4448486a06363ef02ee11a2503aa0f908e9af79b02af33db"
+      },
+      {
+        "path": "v6_rankestimator_compare/experiments/er3_chang_table1_100/code/table1_pair_worker.m",
+        "sha256": "a43aca8fb2774fb1e8e7f3d80c12a724b0869d2a9157b854a83ccacbe8981727"
+      }
+    ],
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/private/proxy_driver.m",
+    "sha256": "c1b594c4ee31822e111fde0b7c2dca09d90a3e6f9f25214d15c59edc38ba8588",
+    "bytes": 2759,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/proxy_driver.m",
+    "original_sha256": "53625f3e526ee6dfe64c430d5433747123d8a6e7573d1f34bd8b9b1581482cbc",
+    "directory_references_updated": true,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/private/replay_factors.m",
+    "sha256": "0f6805f78a539b62f93c8b4719a5bdb4b373a9eb726d3537aee84dd90b9dd222",
+    "bytes": 217,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/replay_factors.m",
+    "original_sha256": "0f6805f78a539b62f93c8b4719a5bdb4b373a9eb726d3537aee84dd90b9dd222",
+    "directory_references_updated": false
+  },
+  {
+    "path": "rankestimator_compare/private/replay_observations.m",
+    "sha256": "28246c11e8dc16683434a27d5ddafb28f1c72031f4762ffbf6ad6c60ba2c9eb3",
+    "bytes": 389,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/replay_observations.m",
+    "original_sha256": "28246c11e8dc16683434a27d5ddafb28f1c72031f4762ffbf6ad6c60ba2c9eb3",
+    "directory_references_updated": false
+  },
+  {
+    "path": "rankestimator_compare/private/sample_signal.m",
+    "sha256": "f8f273d6e576cc73a35c4bcdfabc09e6163dafe6010c7a355026bb5e44354e2f",
+    "bytes": 153,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/sample_signal.m",
+    "original_sha256": "f8f273d6e576cc73a35c4bcdfabc09e6163dafe6010c7a355026bb5e44354e2f",
+    "directory_references_updated": false
+  },
+  {
+    "path": "rankestimator_compare/private/setup_comparison.m",
+    "sha256": "11a0b4d30a3500cee7477ea6f571de0f6f738884400665705b3dcc4f198b02bf",
+    "bytes": 457,
+    "kind": "source",
+    "original_path": null,
+    "original_sha256": null,
+    "directory_references_updated": false,
+    "provenance": "new"
+  },
+  {
+    "path": "rankestimator_compare/private/spatial_block.m",
+    "sha256": "59ae139d15d111d9aa97c3c8ad319241484d61c0c4d45be5aeafd155e12509a0",
+    "bytes": 258,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/spatial_block.m",
+    "original_sha256": "59ae139d15d111d9aa97c3c8ad319241484d61c0c4d45be5aeafd155e12509a0",
+    "directory_references_updated": false
+  },
+  {
+    "path": "rankestimator_compare/private/study_sample.m",
+    "sha256": "4d16b9e309e3750facc2bd983c18efc5b4bc3214553f9828546cd7a63b3e0636",
+    "bytes": 1671,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_ultradim_A/code/study_sample.m",
+    "original_sha256": "4d16b9e309e3750facc2bd983c18efc5b4bc3214553f9828546cd7a63b3e0636",
+    "directory_references_updated": false
+  },
+  {
+    "path": "rankestimator_compare/private/t3rank.m",
+    "sha256": "97c99d9eb1346d77e9e7f9139ae136a950554b9ca846d438fe99a691d50061a3",
+    "bytes": 1001,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/g56_t3_20261214_N1YR/code/t3rank.m",
+    "original_sha256": "97c99d9eb1346d77e9e7f9139ae136a950554b9ca846d438fe99a691d50061a3",
+    "directory_references_updated": false
+  },
+  {
+    "path": "rankestimator_compare/private/table1_er3.m",
+    "sha256": "1c792d6fe8ec86437d8144333639372415d7671ec4cd9e0fa11093a3f7c04f91",
+    "bytes": 547,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/er3_chang_table1_100/code/table1_er3.m",
+    "original_sha256": "d21d4f2ec76ae18ea09c064ce246ddbab3a0def0a412eb7adc3867cca9be06a3",
+    "directory_references_updated": true,
+    "provenance": "adapted"
+  },
+  {
+    "path": "rankestimator_compare/private/validate_dense.m",
+    "sha256": "a1967e5b13602d4233d5e7bae74f0874abb92dc0763390f3f4768289c074acdd",
+    "bytes": 1186,
+    "kind": "source",
+    "original_path": "v6_rankestimator_compare/experiments/g56_t3_20261214_N1YR/code/validate_dense.m",
+    "original_sha256": "a1967e5b13602d4233d5e7bae74f0874abb92dc0763390f3f4768289c074acdd",
+    "directory_references_updated": false
+  },
+  {
+    "path": "rankestimator_compare/run_comparison.m",
+    "sha256": "b3754e0ca6daae22191ff32752d4eab55e68a1f153c3538dd574889f2ecc0031",
+    "bytes": 1261,
+    "kind": "source",
+    "original_path": null,
+    "original_sha256": null,
+    "directory_references_updated": false,
+    "provenance": "new"
+  },
+  {
+    "path": "rankestimator_compare/summarize_comparison.m",
+    "sha256": "089ed47a3f70913bad484065d95502fecb16d1252c29321fd0a9b648fff138d5",
+    "bytes": 2638,
+    "kind": "source",
+    "original_path": null,
+    "original_sha256": null,
+    "directory_references_updated": false,
+    "provenance": "new"
+  },
+  {
     "path": "realdata_ERA5/backtest/protocol.json",
     "sha256": "afd88efea97162e9416d5862117b8eb04f4a5cf7d4642e7d76dd3b4efc111c86",
     "bytes": 4899,
